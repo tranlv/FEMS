@@ -50,10 +50,41 @@ const reportSchema = new mongoose.Schema(
       type: String,
       default: null,
     },
+    images: {
+      type: [String],
+      default: [],
+    },
 
     description: {
       type: String,
       default: null,
+    },
+
+    decision_note: {
+      type: String,
+      default: null,
+    },
+
+    // Root cause of the damage (set by technician when resolving)
+    cause: {
+      type: String,
+      enum: ['user_error', 'hardware', 'software', 'environment', 'unknown'],
+      default: null,
+    },
+
+    // Repair outcome (set by technician when closing the report)
+    outcome: {
+      type: String,
+      enum: ['fixed_internally', 'external_warranty', 'beyond_repair'],
+      default: null,
+    },
+
+    // Auto-generated business code, e.g. RP2603ABC
+    code: {
+      type: String,
+      unique: true,
+      sparse: true,
+      trim: true,
     },
   },
   { timestamps: true },
